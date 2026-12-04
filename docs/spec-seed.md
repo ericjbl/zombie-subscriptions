@@ -1,7 +1,6 @@
-# Spec seed — paste into Kiro to start the spec
+# Spec seed: the original brief
 
-> Open Kiro → Spec → "New spec" → name it `zombie-subscriptions` → paste everything below the line.
-> Let Kiro generate requirements.md / design.md / tasks.md, then review and refine each step.
+The short brief I gave Kiro to start the `zombie-subscriptions` spec. Kiro expanded it into the requirements, design and tasks in [`.kiro/specs/zombie-subscriptions/`](../.kiro/specs/zombie-subscriptions/).
 
 ---
 
