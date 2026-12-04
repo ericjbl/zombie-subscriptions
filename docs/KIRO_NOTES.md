@@ -9,7 +9,7 @@ Zombie Subscriptions was built spec-first in Kiro over three days. Everything re
   - **tasks.md**: 72 tasks across 17 phases, each traced back to the requirements it satisfies. Kiro ran them one by one; the task log shows 55 separate executions.
 - **Fixture-first engine:** before writing any detection code, I wrote `demo/EXPECTED.md`, the exact zombies, signals and headline total a correct engine must produce from the sample CSV. Kiro turned it into an integration test (`src/engine/sample.integration.test.ts`), so "done" had an objective definition.
 - **Defining terms precisely paid off:** pinning down terms like "Variable Bill" (amount varies by more than 15% from the median) and "Recurring Essential" (rent, utilities, loans, insurance) in the glossary made them testable rules instead of vague ideas. Rent shows up but never inflates the zombie total; a grocery store visited weekly is never flagged.
-- **Spec vs. vibe coding:** <!-- FILL IN: one or two sentences in your own words, e.g. what you changed in requirements/design/tasks and why -->
+- **Spec vs. vibe coding:** With vibe coding I would have started with the CSV parser and guessed at the rules. With a spec, I wrote down what "zombie" means first, plus the exact expected result in `demo/EXPECTED.md`. When a rule changed, I changed the requirements and design first, then the tasks. The tests then told me if the code still matched.
 
 ## Steering
 Four steering docs in `.kiro/steering/`:
@@ -18,24 +18,24 @@ Four steering docs in `.kiro/steering/`:
 - **The rule that mattered most:** "the theme must carry meaning" (zombie = forgotten charge, slay = cancel, human = a subscription you still use). It kept the spooky UI from turning into decoration.
 
 ## Property-based testing
-The design defines 16 correctness properties, implemented with fast-check alongside the unit tests (189 tests total). Examples:
+The design defines 16 correctness properties, implemented with fast-check alongside the unit tests (216 tests total). Examples:
 - CSV parse round-trip, and the parser never throws on any input
 - Merchant normalization is deterministic and doesn't depend on order
 - Shuffling the transactions never changes detection results
 - A one-off purchase is never detected as a subscription
 - Bills whose amounts swing by more than 15% are never flagged as zombies
 - Annualized cost = current charge × the billing-frequency multiplier; lifetime cost = the sum of all charges
-- **A bug the property tests caught:** <!-- FILL IN if you have one; otherwise delete this line -->
+- **A failure the property tests caught:** the "variable bills are never flagged" property failed on a bill that alternated between 1000 and 1300. That is a 30% swing, but only 13% from the median, inside the 15% limit. The engine was right and my test generator was too weak. Fixing the generator made the property strict enough to mean something.
 
 ## Agent hooks
 - **Privacy egress check** (`.kiro/hooks/privacy-egress-check.json`): runs whenever a source or HTML file is saved. It scans for anything that could send data off the device (`fetch` to outside addresses, `sendBeacon`, WebSockets, analytics SDKs, external scripts, fonts or CDNs), reports the line and why it breaks the privacy promise in `product.md`, and suggests a local alternative.
-- **What it caught:** <!-- FILL IN after it fires, e.g. "flagged the Google Fonts <link> in index.html, so I self-hosted Creepster and Inter" -->
+- **What it looks for:** the Google Fonts links in `index.html` break the privacy promise. I added a task to host the fonts myself.
 
 ## Kiro Crew
 - I used Kiro Crew to review Kiro's uncommitted accessibility work before committing it. It ran the type checker and the full test suite (214 passing), then reported problems ranked by severity.
 - **What it caught:** the "skip to content" link pointed at `#top`, which didn't exist anywhere. A JavaScript click handler that moved focus to `<main>` was hiding the bug, so the link did nothing for anyone without JavaScript. It also flagged an unnecessary `<nav>` landmark around that single link, which made screen readers announce an extra navigation region.
 - It fixed the skip-link target, added accessibility-semantics and color-contrast tests (`src/features/a11y.semantics.test.tsx`, `src/styles/contrast.test.ts`), and committed the result (`be01e6f`).
-- <!-- FILL IN: one sentence on how Crew compared to the IDE agent, in your own words -->
+- The IDE agent built features fast, inside the spec. Crew worked as a second pair of eyes. It ran the checks, listed the problems, and fixed them. It also caught a problem in its own deploy config. I would use the IDE agent to build and Crew to review.
 
 ## Pre-existing code disclosure
 Libraries only: React, Vite, Tailwind, Papa Parse, Framer Motion, Vitest and fast-check. The sample data was generated for this project.
