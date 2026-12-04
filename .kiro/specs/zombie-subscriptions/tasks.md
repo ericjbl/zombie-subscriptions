@@ -500,7 +500,7 @@ The engine is deterministic, order-invariant, and operates entirely on structure
 
 ### Phase 17: Deployment Configuration
 
-- [ ] 22. Configure build and deployment
+- [x] 22. Configure build and deployment
   - [x] 22.1 Set up Vite production build config
     - Configure code splitting in `vite.config.ts` (vendor-react, vendor-csv, vendor-motion chunks)
     - Enable sourcemaps for debugging
@@ -512,7 +512,7 @@ The engine is deterministic, order-invariant, and operates entirely on structure
     - Configure CSP to block third-party network requests (enforce privacy guarantee)
     - _Requirements: 3.2, 3.4_
 
-  - [ ] 22.3 Test production build locally
+  - [x] 22.3 Test production build locally
     - Run `npm run build`, serve dist directory
     - Verify all features work in production build
     - Verify no network calls with transaction data (check Network tab)
