@@ -8,7 +8,7 @@ Drop in a bank or card CSV export. Zombie Subscriptions finds recurring charges 
 
 Built for [Kiroween 2026](https://kiroween.devpost.com/) · Category: Costume Contest
 
-- **Live demo:** _TBD_
+- **Live demo:** https://zombie-subscriptions.vercel.app
 - **Video:** https://youtu.be/_mgRZwxJ8yE
 
 ## Try it
