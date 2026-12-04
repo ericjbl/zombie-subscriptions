@@ -31,5 +31,11 @@ The design defines 16 correctness properties, implemented with fast-check alongs
 - **Privacy egress check** (`.kiro/hooks/privacy-egress-check.json`): runs whenever a source or HTML file is saved. It scans for anything that could send data off the device (`fetch` to outside addresses, `sendBeacon`, WebSockets, analytics SDKs, external scripts, fonts or CDNs), reports the line and why it breaks the privacy promise in `product.md`, and suggests a local alternative.
 - **What it caught:** <!-- FILL IN after it fires, e.g. "flagged the Google Fonts <link> in index.html, so I self-hosted Creepster and Inter" -->
 
+## Kiro Crew
+- I used Kiro Crew to review Kiro's uncommitted accessibility work before committing it. It ran the type checker and the full test suite (214 passing), then reported problems ranked by severity.
+- **What it caught:** the "skip to content" link pointed at `#top`, which didn't exist anywhere. A JavaScript click handler that moved focus to `<main>` was hiding the bug, so the link did nothing for anyone without JavaScript. It also flagged an unnecessary `<nav>` landmark around that single link, which made screen readers announce an extra navigation region.
+- It fixed the skip-link target, added accessibility-semantics and color-contrast tests (`src/features/a11y.semantics.test.tsx`, `src/styles/contrast.test.ts`), and committed the result (`be01e6f`).
+- <!-- FILL IN: one sentence on how Crew compared to the IDE agent, in your own words -->
+
 ## Pre-existing code disclosure
 Libraries only: React, Vite, Tailwind, Papa Parse, Framer Motion, Vitest and fast-check. The sample data was generated for this project.
