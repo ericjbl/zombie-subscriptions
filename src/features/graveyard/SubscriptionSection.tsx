@@ -8,8 +8,10 @@ export function SubscriptionSection({ title, blurb, subs, showLast = false }: Pr
   if (subs.length === 0) return null;
   return (
     <details className="rounded-xl border border-fog bg-crypt p-4">
-      <summary className="cursor-pointer text-lg font-semibold">
-        {title} ({subs.length})
+      <summary className="cursor-pointer">
+        <h2 className="inline text-lg font-semibold">
+          {title} ({subs.length})
+        </h2>
       </summary>
       <p className="mt-2 text-fog">{blurb}</p>
       <ul className="mt-3 space-y-2">

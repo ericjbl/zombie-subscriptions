@@ -58,6 +58,16 @@ describe('upload → dashboard → slay → summary', () => {
     expect(screen.getByText(/Kept: you still use it/)).toBeInTheDocument();
     expect(screen.getByTestId('savings-meter')).toHaveTextContent('$0.00');
   });
+  it('renders the four detection signals and lists displayed zombie names', async () => {
+    await openGraveyard();
+    const list = screen.getByRole('region', { name: 'Your graveyard' });
+    expect(list).toHaveTextContent(/Price crept up \$2\.50 since/);
+    expect(list).toHaveTextContent(/Free trial converted on Jul 5, 2026/);
+    expect(list).toHaveTextContent(/Similar to .*Howl Radio.*\(music\)/);
+    expect(list).toHaveTextContent(/Similar to .*Banshee Music.*\(music\)/);
+    expect(list).toHaveTextContent(/Annual renewal in \d+ days \(Dec 14, 2026\)/);
+  });
+
   it('restores a saved triage decision after the app is reloaded', async () => {
     const first = render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Try with sample data' }));

@@ -24,7 +24,7 @@ function Screens(): JSX.Element {
   }, [state.currentScreen]);
 
   return (
-    <main ref={main} tabIndex={-1} className="min-h-screen outline-none">
+    <main id="top" ref={main} tabIndex={-1} className="min-h-screen outline-none">
       {state.currentScreen === 'upload' && <UploadScreen />}
       {state.currentScreen === 'graveyard' && <GraveyardDashboard />}
       {state.currentScreen === 'slay' && <SlayFlowScreen />}

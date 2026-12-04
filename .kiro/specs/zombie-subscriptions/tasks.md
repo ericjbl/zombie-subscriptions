@@ -373,21 +373,21 @@ The engine is deterministic, order-invariant, and operates entirely on structure
 
 ### Phase 12: Accessibility and Polish
 
-- [ ] 16. Implement accessibility features
+- [x] 16. Implement accessibility features
   - [x] 16.1 Add keyboard navigation support
     - Ensure all interactive elements (upload zone, grave cards, buttons) are keyboard-reachable with proper tab order
     - Add visible focus indicators with WCAG-compliant contrast
     - Test full flow using keyboard only (Tab, Enter, Space)
     - _Requirements: 12.1_
 
-  - [-] 16.2 Add ARIA labels and semantic HTML
+  - [x] 16.2 Add ARIA labels and semantic HTML
     - Add ARIA labels to all grave cards conveying merchant, cadence, cost
     - Use semantic HTML (headings, lists, buttons, regions)
     - Add landmark roles for screen reader navigation
     - Test with screen reader (VoiceOver/NVDA)
     - _Requirements: 12.2, 12.6_
 
-  - [~] 16.3 Verify color contrast and color-independence
+  - [x] 16.3 Verify color contrast and color-independence
     - Audit all text/background pairs for WCAG AA 4.5:1 ratio
     - Ensure no meaning conveyed by color alone (add text labels/icons)
     - Test with color blindness simulators
@@ -492,7 +492,7 @@ The engine is deterministic, order-invariant, and operates entirely on structure
     - Assert Witchcraft VPN has annual-ambush signal
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
 
-- [~] 21. Final checkpoint — All features implemented and tested
+- [-] 21. Final checkpoint — All features implemented and tested
   - Ensure all integration tests pass
   - Verify accessibility with keyboard navigation and screen reader
   - Test sample data produces exact expected output from demo/EXPECTED.md
@@ -501,25 +501,25 @@ The engine is deterministic, order-invariant, and operates entirely on structure
 ### Phase 17: Deployment Configuration
 
 - [ ] 22. Configure build and deployment
-  - [~] 22.1 Set up Vite production build config
+  - [ ] 22.1 Set up Vite production build config
     - Configure code splitting in `vite.config.ts` (vendor-react, vendor-csv, vendor-motion chunks)
     - Enable sourcemaps for debugging
     - Optimize bundle size
     - _Requirements: 13.1_
 
-  - [~] 22.2 Create Vercel deployment config
+  - [ ] 22.2 Create Vercel deployment config
     - Create `vercel.json` with security headers (CSP, X-Frame-Options, X-Content-Type-Options, X-XSS-Protection)
     - Configure CSP to block third-party network requests (enforce privacy guarantee)
     - _Requirements: 3.2, 3.4_
 
-  - [~] 22.3 Test production build locally
+  - [ ] 22.3 Test production build locally
     - Run `npm run build`, serve dist directory
     - Verify all features work in production build
     - Verify no network calls with transaction data (check Network tab)
     - Verify CSP headers block external requests
     - _Requirements: 3.1, 3.2_
 
-- [~] 23. Create deployment documentation
+- [ ] 23. Create deployment documentation
   - Add deployment instructions to README.md
   - Document Vercel deployment: `vercel --prod`
   - Document GitHub Pages alternative

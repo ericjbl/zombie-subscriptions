@@ -16,7 +16,7 @@ export default function GraveyardDashboard(): JSX.Element {
           <>
             <HeadlineTotal totalCents={zombieTotalCents} count={zombies.length} />
             {state.skippedRowCount > 0 && (
-              <p className="mb-4 text-center text-fog">
+              <p role="status" className="mb-4 text-center text-fog">
                 {state.skippedRowCount} {state.skippedRowCount === 1 ? 'row' : 'rows'} in your file couldn&apos;t be read and{' '}
                 {state.skippedRowCount === 1 ? 'was' : 'were'} skipped.
               </p>
@@ -62,6 +62,9 @@ export default function GraveyardDashboard(): JSX.Element {
           </button>
         </div>
       </div>
+      <footer className="px-4 pb-8 text-center text-spirit">
+        <p>🔒 Nothing leaves your device. Your file is analyzed right here in your browser.</p>
+      </footer>
     </>
   );
 }
