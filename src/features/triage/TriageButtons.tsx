@@ -38,7 +38,7 @@ export function TriageButtons({ sub }: { sub: Subscription }): JSX.Element {
         type="button"
         onClick={() => actions.startSlayFlow(sub.id)}
         aria-label={`Slay ${sub.merchant}`}
-        className="rounded-lg bg-blood px-4 py-2 font-semibold text-bone hover:brightness-110"
+        className="rounded-lg bg-blood px-4 py-2 font-semibold text-bone hover:brightness-90"
       >
         Slay it
       </button>

@@ -41,7 +41,7 @@ export default function SlayFlowScreen(): JSX.Element {
       <CancellationSteps category={sub.category} />
       <EmailTemplate merchant={sub.merchant} lastCharged={sub.lastCharged} />
       <div className="flex flex-wrap gap-3">
-        <button type="button" onClick={actions.confirmSlay} className="rounded-lg bg-blood px-6 py-3 font-semibold text-bone hover:brightness-110">
+        <button type="button" onClick={actions.confirmSlay} className="rounded-lg bg-blood px-6 py-3 font-semibold text-bone hover:brightness-90">
           Confirm: I&apos;m slaying it
         </button>
         <button type="button" onClick={actions.cancelSlayFlow} className="rounded-lg border border-fog px-6 py-3">

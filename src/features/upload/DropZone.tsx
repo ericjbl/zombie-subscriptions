@@ -60,7 +60,7 @@ export function DropZone({ onFile, onError, disabled = false }: Props): JSX.Elem
         type="button"
         disabled={disabled}
         onClick={() => input.current?.click()}
-        className="rounded-lg bg-blood px-8 py-4 font-display text-2xl tracking-wide text-bone hover:brightness-110 disabled:opacity-60"
+        className="rounded-lg bg-blood px-8 py-4 font-display text-2xl tracking-wide text-bone hover:brightness-90 disabled:opacity-60"
       >
         Unearth your zombies
       </button>

@@ -60,6 +60,12 @@ describe('palette contrast (WCAG AA)', () => {
     expect(contrast(c(fg), c(bg))).toBeGreaterThanOrEqual(3);
   });
 
+  it('keeps bone text readable on blood buttons when hovered (brightness-90)', () => {
+    const dim = (hex: string): string =>
+      '#' + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.9).toString(16).padStart(2, '0')).join('');
+    expect(contrast(c('bone'), dim(c('blood')))).toBeGreaterThanOrEqual(4.5);
+  });
+
   it('documents that raw blood is unfit for normal text', () => {
     expect(contrast(c('blood'), c('night'))).toBeLessThan(4.5);
     expect(contrast(c('blood'), c('crypt'))).toBeLessThan(4.5);
