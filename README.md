@@ -37,3 +37,25 @@ Specs, steering, hooks and more live in [`/.kiro`](.kiro). See [`docs/KIRO_NOTES
 
 ## License
 [MIT](LICENSE)
+
+## Deploy
+
+### Vercel
+
+```bash
+npm run build
+vercel --prod
+```
+
+`vercel.json` sets the security headers. The Content-Security-Policy uses `connect-src 'none'`, so the page cannot send data anywhere. It only allows Google Fonts for styles and fonts.
+
+### GitHub Pages
+
+GitHub Pages cannot set headers. Build with `npm run build`, then publish the `dist` folder. If the site is served from a sub-path, set `base` in `vite.config.ts`. The privacy guarantee still holds, but the CSP does not apply.
+
+### Check privacy
+
+1. Open the deployed site with DevTools open on the Network tab.
+2. Upload `demo/sample-transactions.csv`.
+3. Confirm no request is sent after the page loads. Only the font files load.
+4. Run `curl -sI <your-url>` and confirm the `Content-Security-Policy` header has `connect-src 'none'`.

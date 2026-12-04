@@ -492,7 +492,7 @@ The engine is deterministic, order-invariant, and operates entirely on structure
     - Assert Witchcraft VPN has annual-ambush signal
     - _Requirements: 6.1, 6.2, 6.3, 6.4_
 
-- [-] 21. Final checkpoint — All features implemented and tested
+- [ ] 21. Final checkpoint — All features implemented and tested
   - Ensure all integration tests pass
   - Verify accessibility with keyboard navigation and screen reader
   - Test sample data produces exact expected output from demo/EXPECTED.md
@@ -501,13 +501,13 @@ The engine is deterministic, order-invariant, and operates entirely on structure
 ### Phase 17: Deployment Configuration
 
 - [ ] 22. Configure build and deployment
-  - [ ] 22.1 Set up Vite production build config
+  - [x] 22.1 Set up Vite production build config
     - Configure code splitting in `vite.config.ts` (vendor-react, vendor-csv, vendor-motion chunks)
     - Enable sourcemaps for debugging
     - Optimize bundle size
     - _Requirements: 13.1_
 
-  - [ ] 22.2 Create Vercel deployment config
+  - [x] 22.2 Create Vercel deployment config
     - Create `vercel.json` with security headers (CSP, X-Frame-Options, X-Content-Type-Options, X-XSS-Protection)
     - Configure CSP to block third-party network requests (enforce privacy guarantee)
     - _Requirements: 3.2, 3.4_
@@ -519,7 +519,7 @@ The engine is deterministic, order-invariant, and operates entirely on structure
     - Verify CSP headers block external requests
     - _Requirements: 3.1, 3.2_
 
-- [ ] 23. Create deployment documentation
+- [x] 23. Create deployment documentation
   - Add deployment instructions to README.md
   - Document Vercel deployment: `vercel --prod`
   - Document GitHub Pages alternative
