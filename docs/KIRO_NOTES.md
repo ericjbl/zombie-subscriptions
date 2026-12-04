@@ -1,40 +1,35 @@
-# How Kiro was used — running notes
+# How I used Kiro
 
-Fill in as you go; this becomes the Devpost write-up. Concrete beats generic: "the hook caught X" > "hooks were useful".
-
-## Kiro surfaces used (IDE / CLI / Web / Crew)
-- 
+Zombie Subscriptions was built spec-first in Kiro over three days. Everything referenced below is committed in [`/.kiro`](../.kiro).
 
 ## Spec-driven development
-- How the spec was structured:
-- What I changed in requirements / design / tasks and why:
-- Spec vs. vibe coding — what was different:
+- **Workflow:** one feature spec, `zombie-subscriptions`, using Kiro's requirements-first workflow. I wrote a rough seed (`docs/spec-seed.md`) and Kiro grew it into:
+  - **requirements.md**: a glossary (Zombie, Recurring Essential, Variable Bill, Signal...) and requirements written as EARS acceptance criteria ("WHEN ... THE App SHALL ...").
+  - **design.md**: the architecture, the engine data types, the detection rules and 16 named correctness properties.
+  - **tasks.md**: 72 tasks across 17 phases, each traced back to the requirements it satisfies. Kiro ran them one by one; the task log shows 55 separate executions.
+- **Fixture-first engine:** before writing any detection code, I wrote `demo/EXPECTED.md`, the exact zombies, signals and headline total a correct engine must produce from the sample CSV. Kiro turned it into an integration test (`src/engine/sample.integration.test.ts`), so "done" had an objective definition.
+- **Defining terms precisely paid off:** pinning down terms like "Variable Bill" (amount varies by more than 15% from the median) and "Recurring Essential" (rent, utilities, loans, insurance) in the glossary made them testable rules instead of vague ideas. Rent shows up but never inflates the zombie total; a grocery store visited weekly is never flagged.
+- **Spec vs. vibe coding:** <!-- FILL IN: one or two sentences in your own words, e.g. what you changed in requirements/design/tasks and why -->
 
-## Steering docs
-- product / tech / structure (always included), design (fileMatch on UI files only — keeps context lean for engine work)
-- The rule that made the biggest difference:
-
-## Agent hooks
-| Hook | Trigger | What it caught / saved |
-|---|---|---|
-| Engine tests | save `src/engine/**` | |
-| Design check | save UI files | |
-| Privacy guard | save `src/**` | |
-| Write-up log | manual | |
-
-## MCP
-- Server(s):
-- What it enabled that would have been hard otherwise:
+## Steering
+Four steering docs in `.kiro/steering/`:
+- `product.md`, `tech.md` and `structure.md` are **always included**: the product's principles ("Privacy is the pitch", "Explain, don't accuse"), the stack, and the rule that `src/engine/` is pure TypeScript with no React or DOM.
+- `design.md` (the "Graveyard Shift" design system: palette tokens, WCAG AA contrast, reduced-motion rules, copy voice) is **included only when a UI file matches** `src/{components,features,styles}/**`. That keeps engine sessions free of design context and UI sessions on-brand.
+- **The rule that mattered most:** "the theme must carry meaning" (zombie = forgotten charge, slay = cancel, human = a subscription you still use). It kept the spooky UI from turning into decoration.
 
 ## Property-based testing
-- Properties:
-- A bug PBT caught that unit tests missed:
+The design defines 16 correctness properties, implemented with fast-check alongside the unit tests (189 tests total). Examples:
+- CSV parse round-trip, and the parser never throws on any input
+- Merchant normalization is deterministic and doesn't depend on order
+- Shuffling the transactions never changes detection results
+- A one-off purchase is never detected as a subscription
+- Bills whose amounts swing by more than 15% are never flagged as zombies
+- Annualized cost = current charge × the billing-frequency multiplier; lifetime cost = the sum of all charges
+- **A bug the property tests caught:** <!-- FILL IN if you have one; otherwise delete this line -->
 
-## Custom agents
-- 
-
-## Kiro Powers
-- 
+## Agent hooks
+- **Privacy egress check** (`.kiro/hooks/privacy-egress-check.json`): runs whenever a source or HTML file is saved. It scans for anything that could send data off the device (`fetch` to outside addresses, `sendBeacon`, WebSockets, analytics SDKs, external scripts, fonts or CDNs), reports the line and why it breaks the privacy promise in `product.md`, and suggests a local alternative.
+- **What it caught:** <!-- FILL IN after it fires, e.g. "flagged the Google Fonts <link> in index.html, so I self-hosted Creepster and Inter" -->
 
 ## Pre-existing code disclosure
-- Libraries only (React, Vite, Tailwind, Papa Parse, Framer Motion, Vitest, fast-check). Sample data generated for this project.
+Libraries only: React, Vite, Tailwind, Papa Parse, Framer Motion, Vitest and fast-check. The sample data was generated for this project.

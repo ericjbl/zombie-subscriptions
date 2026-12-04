@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Privacy egress check",
+      "trigger": "PostFileSave",
+      "description": "On save of a source file, scan it for anything that could send data off the device and report line, reason, and a local alternative.",
+      "matcher": "\\.(ts|tsx|js|jsx|html)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file was just saved. Read that saved file and check it for anything that could send data off the device:\n- fetch(...) or XMLHttpRequest to an external address (http://, https://, or protocol-relative //). Same-origin requests for files in /public (relative paths like '/demo/sample.csv') are fine.\n- navigator.sendBeacon\n- WebSocket, EventSource\n- analytics or tracking imports or script tags (e.g. Google Analytics/gtag, Segment, Mixpanel, Amplitude, PostHog, Sentry, Hotjar, Plausible, Vercel Analytics, Facebook Pixel)\n- links or tags that load outside resources (<script src>, <link href>, <img src>, <iframe>, CSS @import or url(...) pointing to an external origin, including CDN fonts)\n- also tracking pixels or form actions that post to an external URL.\nIgnore test files and comments that only mention these names.\n\nIf you find none, reply with a single short line saying the file is clean. Do not edit the file.\nIf you find any, for each one report: the file and line number, the offending code, why it breaks the privacy promise in .kiro/steering/product.md ('Privacy is the pitch. No network requests with user data. No analytics on transactions. No backend.' and 'No data leaves your browser'), and a local alternative (for example: bundle the asset or font locally via npm, read the sample CSV from /public with a same-origin fetch, keep state in memory or localStorage, use Papa Parse on a File object in the browser, or remove the tracker). Then ask whether the user wants you to apply the fix."
+      }
+    }
+  ]
+}

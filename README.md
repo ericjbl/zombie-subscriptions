@@ -22,7 +22,15 @@ npm test        # unit + property-based tests
 ```
 
 ## How it works
-_TBD — engine overview (normalize → detect cadence → signals → costs)._
+All the logic lives in a pure TypeScript engine (`src/engine/`, no React or DOM), so it's fully unit- and property-tested:
+
+1. **Parse**: Papa Parse reads the CSV in the browser. Date, description and amount columns are detected automatically; if that fails, you map them yourself. A single signed Amount column and separate Debit/Credit columns are both supported.
+2. **Normalize**: raw descriptions like `CRYPTFLIX*8842 LOS GATOS CA` become a clean merchant name (`Cryptflix`).
+3. **Detect cadence**: each merchant's charges are grouped and the gaps between them checked against weekly, monthly, quarterly and annual windows, with tolerance for date jitter. One-off purchases and bills that vary a lot (groceries, electricity) are filtered out. Rent, utilities, loans and insurance are shown separately and never counted as zombies.
+4. **Signals**: each zombie explains itself: **price creep**, **trial conversion** (a tiny charge followed by full price), **doppelgängers** (two services in the same category) and **annual ambush** (a yearly renewal coming up within 30 days).
+5. **Costs**: current charge, annualized cost and lifetime cost, which feed the headline total and the savings meter.
+
+Slaying a zombie gives you cancellation steps and a ready-to-send cancellation email. Your keep/slay decisions are stored only in `localStorage`.
 
 ## Built with Kiro
 Specs, steering, hooks and more live in [`/.kiro`](.kiro). See [`docs/KIRO_NOTES.md`](docs/KIRO_NOTES.md) for the full write-up.
