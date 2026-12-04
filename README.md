@@ -9,7 +9,7 @@ Drop in a bank or card CSV export. Zombie Subscriptions finds recurring charges 
 Built for [Kiroween 2026](https://kiroween.devpost.com/) · Category: Costume Contest
 
 - **Live demo:** _TBD_
-- **Video:** _TBD_
+- **Video:** https://youtu.be/_mgRZwxJ8yE
 
 ## Try it
 Click **"Try with sample data"** on the home page, or export a CSV from your bank and drop it in.
