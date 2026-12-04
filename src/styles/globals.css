@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@config '../../tailwind.config.js';
+
+/*
+ * Contrast (WCAG AA text >= 4.5:1), computed:
+ *   bone on night 14.88, bone on crypt 13.41, fog on night 6.38, fog on crypt 5.75,
+ *   rot/candle/spirit on night|crypt 8.5-10.2, bone on blood 4.56 (white on blood 5.88).
+ * AVOID for text: blood on night (3.27) / blood on crypt (2.94), night on blood (3.27),
+ *   rot/candle/spirit/fog on blood (<3.2). Use blood only as a fill, borders, or large (>=24px / 18.66px bold) text.
+ */
+
+body {
+  margin: 0;
+  background-color: theme(colors.night);
+  color: theme(colors.bone);
+  font-family: theme(fontFamily.body);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid theme(colors.spirit);
+  outline-offset: 2px;
+}
+
+button:not(:disabled),
+select {
+  cursor: pointer;
+}
