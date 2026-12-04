@@ -47,7 +47,7 @@ npm run build
 vercel --prod
 ```
 
-`vercel.json` sets the security headers. The Content-Security-Policy uses `connect-src 'none'`, so the page cannot send data anywhere. It only allows Google Fonts for styles and fonts.
+`vercel.json` sets the security headers. The Content-Security-Policy uses `connect-src 'self'`, so the page can only call its own origin (the sample CSV loads from there). It only allows Google Fonts for styles and fonts.
 
 ### GitHub Pages
 
@@ -58,4 +58,4 @@ GitHub Pages cannot set headers. Build with `npm run build`, then publish the `d
 1. Open the deployed site with DevTools open on the Network tab.
 2. Upload `demo/sample-transactions.csv`.
 3. Confirm no request is sent after the page loads. Only the font files load.
-4. Run `curl -sI <your-url>` and confirm the `Content-Security-Policy` header has `connect-src 'none'`.
+4. Run `curl -sI <your-url>` and confirm the `Content-Security-Policy` header has `connect-src 'self'`.
