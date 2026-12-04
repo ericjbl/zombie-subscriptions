@@ -6,7 +6,7 @@ Zombie Subscriptions was built spec-first in Kiro over three days. Everything re
 - **Workflow:** one feature spec, `zombie-subscriptions`, using Kiro's requirements-first workflow. I wrote a rough seed (`docs/spec-seed.md`) and Kiro grew it into:
   - **requirements.md**: a glossary (Zombie, Recurring Essential, Variable Bill, Signal...) and requirements written as EARS acceptance criteria ("WHEN ... THE App SHALL ...").
   - **design.md**: the architecture, the engine data types, the detection rules and 16 named correctness properties.
-  - **tasks.md**: 72 tasks across 17 phases, each traced back to the requirements it satisfies. Kiro ran them one by one; the task log shows 55 separate executions.
+  - **tasks.md**: 79 tasks and sub-tasks across 17 phases, each traced back to the requirements it satisfies. Kiro ran them one by one, and the task log (`tasks.meta.json`) records every run.
 - **Fixture-first engine:** before writing any detection code, I wrote `demo/EXPECTED.md`, the exact zombies, signals and headline total a correct engine must produce from the sample CSV. Kiro turned it into an integration test (`src/engine/sample.integration.test.ts`), so "done" had an objective definition.
 - **Defining terms precisely paid off:** pinning down terms like "Variable Bill" (amount varies by more than 15% from the median) and "Recurring Essential" (rent, utilities, loans, insurance) in the glossary made them testable rules instead of vague ideas. Rent shows up but never inflates the zombie total; a grocery store visited weekly is never flagged.
 - **Spec vs. vibe coding:** With vibe coding I would have started with the CSV parser and guessed at the rules. With a spec, I wrote down what "zombie" means first, plus the exact expected result in `demo/EXPECTED.md`. When a rule changed, I changed the requirements and design first, then the tasks. The tests then told me if the code still matched.
@@ -32,10 +32,10 @@ The design defines 16 correctness properties, implemented with fast-check alongs
 - **What it looks for:** the Google Fonts links in `index.html` break the privacy promise. I added a task to host the fonts myself.
 
 ## Kiro Crew
-- I used Kiro Crew to review Kiro's uncommitted accessibility work before committing it. It ran the type checker and the full test suite (214 passing), then reported problems ranked by severity.
+- I used Kiro Crew to review Kiro's uncommitted accessibility work before committing it. It ran the type checker and the full test suite (214 passing), then reported problems ranked by severity. Later I asked it to finish the open tasks: the Vercel config with a Content-Security-Policy, the deploy docs, and a production-build check.
 - **What it caught:** the "skip to content" link pointed at `#top`, which didn't exist anywhere. A JavaScript click handler that moved focus to `<main>` was hiding the bug, so the link did nothing for anyone without JavaScript. It also flagged an unnecessary `<nav>` landmark around that single link, which made screen readers announce an extra navigation region.
-- It fixed the skip-link target, added accessibility-semantics and color-contrast tests (`src/features/a11y.semantics.test.tsx`, `src/styles/contrast.test.ts`), and committed the result (`be01e6f`).
-- The IDE agent built features fast, inside the spec. Crew worked as a second pair of eyes. It ran the checks, listed the problems, and fixed them. It also caught a problem in its own deploy config. I would use the IDE agent to build and Crew to review.
+- It fixed the skip-link target, added accessibility-semantics and color-contrast tests (`src/features/a11y.semantics.test.tsx`, `src/styles/contrast.test.ts`), and committed the result (`d0bac24`).
+- The IDE agent built features fast, inside the spec. Crew worked as a second pair of eyes. It ran the checks, listed the problems, and fixed them. It also caught a problem in its own deploy config: a `connect-src 'none'` rule that could block the sample data button, which it changed to `'self'`. I would use the IDE agent to build and Crew to review.
 
 ## Pre-existing code disclosure
 Libraries only: React, Vite, Tailwind, Papa Parse, Framer Motion, Vitest and fast-check. The sample data was generated for this project.
